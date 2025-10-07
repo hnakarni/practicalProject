@@ -1,0 +1,82 @@
+<%- include('header') %>
+
+    
+      <!-- ============================================================== -->
+      <!-- End Left Sidebar - style you can find in sidebar.scss  -->
+      <!-- ============================================================== -->
+      <!-- ============================================================== -->
+      <!-- Page wrapper  -->
+      <!-- ============================================================== -->
+      <div class="page-wrapper">
+        <!-- ============================================================== -->
+        <!-- Bread crumb and right sidebar toggle -->
+        <!-- ============================================================== -->
+        <div class="page-breadcrumb">
+          <div class="row">
+            <div class="col-12 d-flex no-block align-items-center">
+              <h4 class="page-title">Subcategory Form</h4>
+              <div class="ms-auto text-end">
+                <nav aria-label="breadcrumb">
+                  <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">
+                      Library
+                    </li>
+                  </ol>
+                </nav>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- ============================================================== -->
+        <!-- End Bread crumb and right sidebar toggle -->
+        <!-- ============================================================== -->
+        <!-- ============================================================== -->
+        <!-- Container fluid  -->
+        <!-- ============================================================== -->
+        <div class="container-fluid">
+          <!-- ============================================================== -->
+          <!-- Start Page Content -->
+          <!-- ============================================================== -->
+          <div class="row">
+            <div class="col-md-6">
+              <div class="card">
+                <form class="form-horizontal" method="post" action="/subcategory/insertSubcategoryData">
+                  <div class="card-body">
+
+                <% if(locals.flash.success && locals.flash.success.length > 0){ %>
+                      <div class="alert alert-success"><%= locals.flash.success %></div>
+                 <% } %>
+                    <h4 class="card-title">Subcategory Info</h4>
+                      <div class="form-group row">
+                        <label for="fname" class="col-sm-3 text-end control-label col-form-label">Select Category</label>
+                        <div class="col-sm-9">
+                            <select class="form-control" id="categoryId" name="categoryId">
+                                <option value="">--select category--</option>
+                                <% allCategory.map((v,i)=>{ %>
+                                    <option value="<%= v.id %>"><%= v.category %></option>
+                                <% })%>
+                            </select>
+                        </div>
+                      </div>
+                    <div class="form-group row">
+                      <label for="fname" class="col-sm-3 text-end control-label col-form-label">Enter Your Subcategory</label>
+                      <div class="col-sm-9">
+                        <input type="text" class="form-control" id="subcategory_name" name="subcategory_name" placeholder="Enter Subcategory Here"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                  <div class="border-top">
+                    <div class="card-body">
+                      <button type="submit" value="Add Admin" class="btn btn-primary">
+                        Add Subcategory
+                      </button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+<%- include('footer') %>

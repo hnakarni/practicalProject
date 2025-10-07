@@ -1,0 +1,113 @@
+<%- include('header') %>
+
+    
+      <!-- ============================================================== -->
+      <!-- End Left Sidebar - style you can find in sidebar.scss  -->
+      <!-- ============================================================== -->
+      <!-- ============================================================== -->
+      <!-- Page wrapper  -->
+      <!-- ============================================================== -->
+      <div class="page-wrapper">
+        <!-- ============================================================== -->
+        <!-- Bread crumb and right sidebar toggle -->
+        <!-- ============================================================== -->
+        <div class="page-breadcrumb">
+          <div class="row">
+            <div class="col-12 d-flex no-block align-items-center">
+              <h4 class="page-title">Tables</h4>
+              <div class="ms-auto text-end">
+                <nav aria-label="breadcrumb">
+                  <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">
+                      Library
+                    </li>
+                  </ol>
+                </nav>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- ============================================================== -->
+        <!-- End Bread crumb and right sidebar toggle -->
+        <!-- ============================================================== -->
+        <!-- ============================================================== -->
+        <!-- Container fluid  -->
+        <!-- ============================================================== -->
+        <div class="container-fluid">
+          <!-- ============================================================== -->
+          <!-- Start Page Content -->
+          <!-- ============================================================== -->
+          <div class="row">
+            <div class="col-12">
+              <div class="card">
+                <div class="card-body">
+                  <% if(locals.flash.success && locals.flash.success.length > 0){ %>
+                    <div class="alert alert-success"><%= locals.flash.success %></div>
+               <% } %>
+
+               <% if(locals.flash.error && locals.flash.error.length > 0){ %>
+                <div class="alert alert-danger"><%= locals.flash.error %></div>
+           <% } %>
+                  <h5 class="card-title mb-0">Static Table</h5>
+                </div>
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th scope="col">#</th>
+                      <th scope="col">name</th>
+                      <th scope="col">Email</th>
+                      <th scope="col">password</th>
+                      <th scope="col">gender</th>
+                      <th scope="col">hobby</th>
+                      <th scope="col">description</th>
+                      <th scope="col">image</th>
+                      <th scope="col">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    
+                    <%  var i=1; for(var record of adminRecord) { %>
+                    <tr>
+                      <th scope="row"><%= i %></th>
+                      <td><%= record.name %></td>
+                      <td><%= record.email %></td>
+                      <td><%= record.password %></td>
+                      <td><%= record.gender %></td>
+                      <td><%= record.hobby %></td>
+                      <td><%= record.description %></td>
+                      <td><img src="<%= record.avatar %>"  height="80" /></td>
+                      <td> <a href="/deleteStudent/<%= record.id %>"><i class="fas fa-trash-alt"></i></a> 
+                        || 
+                          <a href="/updateStudent/?adminId=<%= record.id %>"><i class="far fa-edit"></i></a>
+                      </td>
+                    </tr>
+                    <% i++ } %>
+                    
+                  </tbody>
+                </table>
+              </div>
+             
+            </div>
+          </div>
+          <!-- ============================================================== -->
+          <!-- End PAge Content -->
+          <!-- ============================================================== -->
+          <!-- ============================================================== -->
+          <!-- Right sidebar -->
+          <!-- ============================================================== -->
+          <!-- .right-sidebar -->
+          <!-- ============================================================== -->
+          <!-- End Right sidebar -->
+          <!-- ============================================================== -->
+        </div>
+        <!-- ============================================================== -->
+        <!-- End Container fluid  -->
+        <!-- ============================================================== -->
+        <!-- ============================================================== -->
+        <!-- footer -->
+        <!-- ============================================================== -->
+        
+
+<%- include('footer') %>
+
